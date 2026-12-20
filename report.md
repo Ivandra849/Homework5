@@ -127,9 +127,64 @@ content-length: 131
 ## 6. Поиск аудитории на localhost
 
 - Вывод тестов:
-- Список инструментов после регистрации поиска:
-- Мои вызовы для `orbit` и `ORBIT` и оба результата:
+```
+ivan@HomePC:~/Homework5/mcp_server/starter (main)$ .venv/bin/python -m unittest discover -s tests -v
+test_all_clubs (test_lookup.LookupTests.test_all_clubs) ... ok
+test_lookup_is_case_sensitive (test_lookup.LookupTests.test_lookup_is_case_sensitive) ... ok
+test_unknown_club (test_lookup.LookupTests.test_unknown_club) ... ok
+test_ping (test_ping.PingTests.test_ping) ... ok
 
+----------------------------------------------------------------------
+Ran 4 tests in 0.000s
+
+OK
+```
+- Список инструментов после регистрации поиска:
+```
+ivan@HomePC:~/Homework5/mcp_server/starter (main)$ curl -i http://127.0.0.1:8000/mcp \
+-H "Content-Type: application/json" \
+-H "Accept: application/json, text/event-stream" \
+-H "MCP-Protocol-Version: 2025-11-25" \
+-d @requests/tools_list.json
+HTTP/1.1 200 OK
+date: Sun, 20 Dec 2026 20:50:58 GMT
+server: uvicorn
+content-type: application/json
+content-length: 767
+
+{"jsonrpc":"2.0","id":2,"result":{"tools":[{"description":"Проверить связь с сервером","inputSchema":{"properties":{},"type":"object","title":"pingArguments"},"name":"ping","outputSchema":{"properties":{"result":{"title":"Result","type":"string"}},"required":["result"],"type":"object","title":"pingOutput"}},{"description":"Найти аудиторию клуба по точному идентификатору","inputSchema":{"properties":{"club_id":{"title":"Club Id","type":"string"}},"required":["club_id"],"type":"object","title":"lookup_club_roomArguments"},"name":"lookup_club_room","outputSchema":{"properties":{"result":{"title":"Result","type":"string"}},"required":["result"],"type":"object","title":"lookup_club_roomOutput"}}]}}
+```
+- Мои вызовы для `orbit` и `ORBIT` и оба результата:
+orbit:
+```
+ivan@HomePC:~/Homework5/mcp_server/starter (main)$ curl -i http://127.0.0.1:8000/mcp \
+-H "Content-Type: application/json" \
+-H "Accept: application/json, text/event-stream" \
+-H "MCP-Protocol-Version: 2025-11-25" \
+-d @requests/lookup_orbit.json
+HTTP/1.1 200 OK
+date: Sun, 20 Dec 2026 20:54:48 GMT
+server: uvicorn
+content-type: application/json
+content-length: 135
+
+{"jsonrpc":"2.0","id":4,"result":{"content":[{"text":"Б-204","type":"text"}],"isError":false,"structuredContent":{"result":"Б-204"}}}
+```
+ORBIT:
+```
+ivan@HomePC:~/Homework5/mcp_server/starter (main)$ curl -i http://127.0.0.1:8000/mcp \
+-H "Content-Type: application/json" \
+-H "Accept: application/json, text/event-stream" \
+-H "MCP-Protocol-Version: 2025-11-25" \
+-d @requests/lookup_ORBIT.json
+HTTP/1.1 200 OK
+date: Sun, 20 Dec 2026 20:57:10 GMT
+server: uvicorn
+content-type: application/json
+content-length: 175
+
+{"jsonrpc":"2.0","id":5,"result":{"content":[{"text":"Клуб не найден","type":"text"}],"isError":false,"structuredContent":{"result":"Клуб не найден"}}}
+```
 ## 8. Контейнер на ВМ
 
 - Мои команды сборки и запуска:
